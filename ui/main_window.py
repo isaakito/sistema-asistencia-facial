@@ -1,6 +1,6 @@
 """
 Módulo: ui/main_window.py
-─────────────────────────
+-------------------------
 Responsabilidad:
     Ser la ventana raíz (Root Window) del sistema. Actúa como el orquestador principal
     de la interfaz gráfica, manejando la barra lateral (Sidebar) y alternando entre las
@@ -78,13 +78,13 @@ class MainWindow(QMainWindow):
     ) -> None:
         super().__init__()
         
-        # ── Inyección de Dependencias ──
+        # -- Inyección de Dependencias --
         self._camera = camera
         self._detector = detector
         self._cipher = cipher
         self._faiss_idx = faiss_idx
 
-        # ── Arranque de Gestores en Segundo Plano ──
+        # -- Arranque de Gestores en Segundo Plano --
         
         # Gestor Lógico de Auditorías
         self._attendance_manager = AttendanceManager(self)
@@ -98,7 +98,7 @@ class MainWindow(QMainWindow):
         self._current_mode = "recognition"
         self._nav_buttons: dict[str, QPushButton] = {}
 
-        # ── Ciclo de Construcción Gráfica ──
+        # -- Ciclo de Construcción Gráfica --
         self._setup_window()
         self._build_ui()
         self._connect_signals()
@@ -106,7 +106,7 @@ class MainWindow(QMainWindow):
         # Forzar inicio en la pantalla de guardia
         self._switch_mode("recognition")
 
-    # ── Configuración Estructural (Boilerplate Qt) ───────────────────────────
+    # -- Configuración Estructural (Boilerplate Qt) ---------------------------
 
     def _setup_window(self) -> None:
         """Propiedades maestras de la ventana a nivel Sistema Operativo."""
@@ -118,7 +118,7 @@ class MainWindow(QMainWindow):
         # Inyección del archivo central de diseño (QSS)
         self.setStyleSheet(DARK_STYLESHEET)
 
-    # ── Ensamblaje de Componentes (Widgets) ──────────────────────────────────
+    # -- Ensamblaje de Componentes (Widgets) ----------------------------------
 
     def _build_ui(self) -> None:
         """Construye la partición de la pantalla: Barra Lateral (Izq) y Contenido (Der)."""
@@ -129,7 +129,7 @@ class MainWindow(QMainWindow):
         main_layout.setContentsMargins(0, 0, 0, 0)
         main_layout.setSpacing(0)
 
-        # ── 1. Barra Lateral de Navegación (Sidebar) ──
+        # -- 1. Barra Lateral de Navegación (Sidebar) --
         sidebar = QWidget()
         sidebar.setObjectName("sidebar")
         sidebar_layout = QVBoxLayout(sidebar)
@@ -177,7 +177,7 @@ class MainWindow(QMainWindow):
         sep2.setFrameShape(QFrame.Shape.HLine)
         sidebar_layout.addWidget(sep2)
 
-        self._lbl_provider = QLabel("⏳ Configurando motor neuronal...")
+        self._lbl_provider = QLabel("... Configurando motor neuronal...")
         self._lbl_provider.setObjectName("status_label")
         self._lbl_provider.setWordWrap(True)
         sidebar_layout.addWidget(self._lbl_provider)
@@ -193,7 +193,7 @@ class MainWindow(QMainWindow):
         sidebar_layout.addSpacing(8)
         main_layout.addWidget(sidebar)
 
-        # ── 2. Contenedor de Vistas (QStackedWidget) ──
+        # -- 2. Contenedor de Vistas (QStackedWidget) --
         self._stack = QStackedWidget()
         self._stack.setStyleSheet("background-color: #0D1117;")
 
@@ -227,7 +227,7 @@ class MainWindow(QMainWindow):
 
         main_layout.addWidget(self._stack, stretch=1)
 
-        # ── 3. Barra de Estado (Pie de Ventana) ──
+        # -- 3. Barra de Estado (Pie de Ventana) --
         self._status_bar = QStatusBar()
         self.setStatusBar(self._status_bar)
 
@@ -252,7 +252,7 @@ class MainWindow(QMainWindow):
         self._nav_buttons[mode] = btn
         return btn
 
-    # ── Lógica de Navegación (Router Mínimo) ─────────────────────────────────
+    # -- Lógica de Navegación (Router Mínimo) ---------------------------------
 
     def _switch_mode(self, mode: str) -> None:
         """
@@ -299,7 +299,7 @@ class MainWindow(QMainWindow):
         # Refrescar métrica global
         self._update_registered_count()
 
-    # ── Mapeo de Eventos Concurrentes (Signals) ──────────────────────────────
+    # -- Mapeo de Eventos Concurrentes (Signals) ------------------------------
 
     def _connect_signals(self) -> None:
         """Suscripciones a hilos de segundo plano."""
@@ -353,7 +353,7 @@ class MainWindow(QMainWindow):
         self._attendance_manager.log_admin_event("LOGIN", "Auditoría: Ingreso Exitoso", admin_id)
         self._switch_mode("admin_panel")
 
-    # ── Actualizadores Telemetricos ──────────────────────────────────────────
+    # -- Actualizadores Telemetricos ------------------------------------------
 
     def _update_provider_status(self) -> None:
         """Notifica si el sistema tiene ventajas de Tarjeta de Video (CUDA/DirectML) o no."""
@@ -375,7 +375,7 @@ class MainWindow(QMainWindow):
         count = self._faiss_idx.total
         self._lbl_registered_sidebar.setText(f"Expedientes en RAM: {count}")
 
-    # ── Ciclo de Vida y Autodestrucción ──────────────────────────────────────
+    # -- Ciclo de Vida y Autodestrucción --------------------------------------
 
     def closeEvent(self, event) -> None:
         """

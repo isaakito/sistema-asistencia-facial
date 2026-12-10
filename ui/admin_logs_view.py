@@ -1,6 +1,6 @@
 """
 Módulo: ui/admin_logs_view.py
-─────────────────────────────
+-----------------------------
 Responsabilidad:
     Proporcionar una interfaz de solo lectura para auditar las acciones críticas del sistema.
     Permite a RRHH o auditores informáticos revisar "quién hizo qué y a qué hora".
@@ -49,7 +49,7 @@ class AdminLogsView(QWidget):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(10, 10, 10, 10)
 
-        # ── Controles de Filtrado (Cabecera) ──
+        # -- Controles de Filtrado (Cabecera) --
         filters_layout = QHBoxLayout()
         
         # QDateEdit con calendario emergente
@@ -72,7 +72,7 @@ class AdminLogsView(QWidget):
         filters_layout.addStretch()
         layout.addLayout(filters_layout)
 
-        # ── Matriz de Datos (Tabla) ──
+        # -- Matriz de Datos (Tabla) --
         self.table = QTableWidget(0, 4)
         self.table.setHorizontalHeaderLabels(["Fecha y Hora", "Administrador", "Tipo de Evento", "Descripción"])
         
@@ -132,7 +132,7 @@ class AdminLogsView(QWidget):
             self.table.setItem(row, 2, QTableWidgetItem(log_entry.event_type))
             self.table.setItem(row, 3, QTableWidgetItem(log_entry.description))
 
-    # ── Transacciones Asíncronas con Base de Datos ────────────────────────
+    # -- Transacciones Asíncronas con Base de Datos ------------------------
 
     async def _async_load_admins(self) -> list[Administrator]:
         """Obtiene la lista plana de cuentas administrativas."""

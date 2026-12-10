@@ -1,6 +1,6 @@
 """
 Módulo: ui/styles.py
-────────────────────
+--------------------
 Responsabilidad:
     Centralizar toda la identidad visual y estética (UI/UX) de la aplicación.
     Funciona como un "Design System" o "Tokens de Diseño", garantizando consistencia
@@ -19,7 +19,7 @@ Decisiones Técnicas Críticas:
       el diccionario `COLORS` dicta la paleta estricta.
 """
 
-# ── Sistema de Tokens de Color (Paleta Industrial) ────────────────────────
+# -- Sistema de Tokens de Color (Paleta Industrial) ------------------------
 # Esta paleta está diseñada para reducir la fatiga visual en guardias de seguridad
 # y administradores que vigilan la pantalla durante turnos de 8 horas.
 COLORS = {
@@ -43,7 +43,7 @@ COLORS = {
     "warning_bg":    "#3D2E00",
 }
 
-# ── Colores Específicos para Inteligencia Artificial (OpenCV) ─────────────
+# -- Colores Específicos para Inteligencia Artificial (OpenCV) -------------
 # OpenCV no usa el formato RGB ni Hexadecimal de la Web; utiliza BGR (Blue, Green, Red) puro.
 # Estos colores coinciden matemáticamente con los colores Hexadecimales de arriba.
 BBOX_COLORS_BGR = {
@@ -52,12 +52,12 @@ BBOX_COLORS_BGR = {
     "unknown":  (34, 153, 210),   # Equivalente en BGR a #D29922
 }
 
-# ── Hoja de Estilos Global (QSS) ──────────────────────────────────────────
+# -- Hoja de Estilos Global (QSS) ------------------------------------------
 # Esta cadena se inyecta directamente al motor gráfico de PyQt6.
 DARK_STYLESHEET = """
-/* ═══════════════════════════════════════════════════════════
+/* ===========================================================
    FaceID — Tema Oscuro Industrial (Dark Mode)
-   ═══════════════════════════════════════════════════════════ */
+   =========================================================== */
 
 /* Regla Universal: Reseteo de tipografía */
 * {
@@ -70,7 +70,7 @@ QMainWindow {
     background-color: #0D1117;
 }
 
-/* ── Panel de Navegación Lateral (Sidebar) ──────────────── */
+/* -- Panel de Navegación Lateral (Sidebar) ---------------- */
 #sidebar {
     background-color: #0D1117;
     border-right: 1px solid #30363D;
@@ -93,7 +93,7 @@ QMainWindow {
     letter-spacing: 0.5px;
 }
 
-/* ── Menú de Botones Dinámicos ──────────────────────────── */
+/* -- Menú de Botones Dinámicos ---------------------------- */
 QPushButton#nav_button {
     background-color: transparent;
     border: none;
@@ -117,7 +117,7 @@ QPushButton#nav_button[active="true"] {
     border-left: 3px solid #58A6FF;
 }
 
-/* ── Elementos de Formulario (Entradas de Texto) ────────── */
+/* -- Elementos de Formulario (Entradas de Texto) ---------- */
 QLineEdit {
     background-color: #0D1117;
     border: 1px solid #30363D;
@@ -137,7 +137,7 @@ QLineEdit:disabled {
     color: #484F58;
 }
 
-/* ── Elementos de Formulario (Listas Desplegables) ──────── */
+/* -- Elementos de Formulario (Listas Desplegables) -------- */
 QComboBox {
     background-color: #0D1117;
     border: 1px solid #30363D;
@@ -174,7 +174,7 @@ QComboBox QAbstractItemView {
     padding: 4px;
 }
 
-/* ── Botones de Acción Principal (Llamadas a la Acción) ─── */
+/* -- Botones de Acción Principal (Llamadas a la Acción) --- */
 QPushButton#btn_primary {
     background-color: #238636;
     border: 1px solid #2EA043;
@@ -201,7 +201,7 @@ QPushButton#btn_primary:disabled {
     color: #484F58;
 }
 
-/* ── Botones de Acción Secundaria (Cancelar / Atrás) ────── */
+/* -- Botones de Acción Secundaria (Cancelar / Atrás) ------ */
 QPushButton#btn_secondary {
     background-color: #21262D;
     border: 1px solid #30363D;
@@ -222,7 +222,7 @@ QPushButton#btn_secondary:pressed {
     background-color: #21262D;
 }
 
-/* ── Botón Especial de Captura Biométrica ───────────────── */
+/* -- Botón Especial de Captura Biométrica ----------------- */
 QPushButton#btn_capture {
     background-color: #1F2A48;
     border: 2px solid #58A6FF;
@@ -240,7 +240,7 @@ QPushButton#btn_capture:hover {
     border-color: #79C0FF;
 }
 
-/* ── Jerarquía Tipográfica (Etiquetas) ──────────────────── */
+/* -- Jerarquía Tipográfica (Etiquetas) -------------------- */
 QLabel#form_label {
     font-size: 12px;
     font-weight: 600;
@@ -279,7 +279,7 @@ QLabel#camera_placeholder {
     qproperty-alignment: AlignCenter;
 }
 
-/* ── Barra Inferior (Pie de Página) ─────────────────────── */
+/* -- Barra Inferior (Pie de Página) ----------------------- */
 QStatusBar {
     background-color: #161B22;
     border-top: 1px solid #30363D;
@@ -294,7 +294,7 @@ QStatusBar QLabel {
     padding: 2px 12px;
 }
 
-/* ── Barras de Desplazamiento (Scrollbars) Personalizadas ─ */
+/* -- Barras de Desplazamiento (Scrollbars) Personalizadas - */
 QScrollArea {
     border: none;
     background-color: transparent;
@@ -320,7 +320,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
     height: 0;
 }
 
-/* ── Alertas y Notificaciones ───────────────────────────── */
+/* -- Alertas y Notificaciones ----------------------------- */
 QLabel#msg_success {
     background-color: #1B3A2D;
     border: 1px solid #3FB950;
@@ -351,14 +351,14 @@ QLabel#msg_warning {
     font-weight: 500;
 }
 
-/* ── Líneas de Separación ───────────────────────────────── */
+/* -- Líneas de Separación --------------------------------- */
 QFrame#separator {
     background-color: #30363D;
     max-height: 1px;
     margin: 8px 0px;
 }
 
-/* ── Cuadros Flotantes (Overlays) sobre el Video ────────── */
+/* -- Cuadros Flotantes (Overlays) sobre el Video ---------- */
 /* Estos overlays fueron ocultados de la vista principal por petición del usuario
    para dar una estética más limpia, pero los estilos se conservan aquí por si 
    se requieren habilitar en una vista de 'Modo Depuración'. */

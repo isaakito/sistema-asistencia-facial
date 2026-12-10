@@ -1,6 +1,6 @@
 """
 Módulo: core/camera.py
-──────────────────────
+----------------------
 Responsabilidad:
     Gestiona la conexión de hardware y la lectura ininterrumpida de video (frames) desde un dispositivo de captura utilizando la librería OpenCV.
 
@@ -62,7 +62,7 @@ class CameraThread(QThread):
         self._frame_times: deque[float] = deque(maxlen=30)
         self._last_fps_emit = 0.0
 
-    # ── Controles de Ejecución (Invocados por el Hilo Principal) ──────────
+    # -- Controles de Ejecución (Invocados por el Hilo Principal) ----------
 
     def stop(self) -> None:
         """
@@ -100,7 +100,7 @@ class CameraThread(QThread):
         with QMutexLocker(self._mutex):
             return self._paused
 
-    # ── Bucle de Vida (Ejecutado por el Sistema Operativo en Background) ──
+    # -- Bucle de Vida (Ejecutado por el Sistema Operativo en Background) --
 
     def run(self) -> None:
         """

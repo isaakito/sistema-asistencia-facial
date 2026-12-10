@@ -1,6 +1,6 @@
 """
 Módulo: core/attendance_models.py
-─────────────────────────────────
+---------------------------------
 Responsabilidad:
     Definir el esquema relacional de la base de datos (PostgreSQL) usando el ORM de SQLAlchemy 2.0.
     Sirve como puente entre los objetos de Python en memoria y las tablas SQL en disco.

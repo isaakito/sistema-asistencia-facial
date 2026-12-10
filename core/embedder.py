@@ -1,6 +1,6 @@
 """
 Módulo: core/embedder.py
-────────────────────────
+------------------------
 Responsabilidad:
     Procesar y limpiar los datos matemáticos brutos generados por el modelo de IA (ArcFace) 
     para convertirlos en vectores estandarizados (embeddings) de 512 dimensiones.

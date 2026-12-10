@@ -1,6 +1,6 @@
 """
 Módulo: core/inference.py
-─────────────────────────
+-------------------------
 Responsabilidad:
     Es el "Cerebro Central" en tiempo real del sistema. Orquesta la comunicación entre la cámara, 
     la Inteligencia Artificial (Detector y Embedder), la memoria RAM rápida (FAISS) y la Base de Datos (PostgreSQL),

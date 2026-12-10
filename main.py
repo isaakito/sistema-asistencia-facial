@@ -1,6 +1,6 @@
 """
 Módulo: main.py
-───────────────
+---------------
 Responsabilidad:
     Es el punto de entrada maestro de la aplicación (Entry Point).
     Se encarga de levantar y conectar (Dependency Injection) todos los subsistemas en el orden correcto
@@ -19,12 +19,12 @@ Orden de Arranque Crítico:
 import sys
 import logging
 
-# ── Configuración Global de Auditoría (Logging) ───────────────────────
+# -- Configuración Global de Auditoría (Logging) -----------------------
 # Define el formato estándar de todos los mensajes impresos en la consola.
 # Útil para que los administradores de sistemas rastreen fallos usando herramientas como 'grep'.
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s │ %(levelname)-8s │ %(name)s │ %(message)s",
+    format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
     datefmt="%H:%M:%S",
 )
 log = logging.getLogger("FaceID")
@@ -35,11 +35,11 @@ def main() -> int:
     Función principal de ensamblaje.
     Retorna el código de salida del sistema operativo (0 = Éxito, 1+ = Error fatal).
     """
-    log.info("═" * 60)
+    log.info("=" * 60)
     log.info("  FaceID — Sistema de Reconocimiento Facial Industrial")
-    log.info("═" * 60)
+    log.info("=" * 60)
 
-    # ── 1. Cargar configuración (.env) ──────────────────────────────────
+    # -- 1. Cargar configuración (.env) ----------------------------------
     log.info("Evaluando integridad del archivo de configuración (.env)...")
     try:
         from config.settings import (
@@ -58,25 +58,25 @@ def main() -> int:
         # Si config/settings.py falla, ya imprimió el motivo. Simplemente salimos de forma segura.
         return 1
 
-    # ── 2. Inicializar base de datos ────────────────────────────────────
+    # -- 2. Inicializar base de datos ------------------------------------
     log.info("Estableciendo Pool de Conexiones con PostgreSQL...")
     try:
         # Aquí arranca el hilo de fondo asíncrono que evitará que la UI se congele más adelante.
         from config.database import init_db, run_async, get_session_factory, User
         run_async(init_db())
-        log.info("  ✓ Arquitectura Relacional (PostgreSQL) validada e inicializada")
+        log.info("  OK Arquitectura Relacional (PostgreSQL) validada e inicializada")
     except Exception as e:
-        log.error(f"  ✗ Falla crítica al contactar con la Base de Datos: {e}")
+        log.error(f"  X Falla crítica al contactar con la Base de Datos: {e}")
         log.error("    Verifique si el servicio de PostgreSQL está ejecutándose.")
         return 1
 
-    # ── 3. Inicializar Motor Criptográfico ──────────────────────────────
+    # -- 3. Inicializar Motor Criptográfico ------------------------------
     log.info("Inicializando módulo de seguridad militar AES-256-GCM...")
     from core.encryption import AESCipher
     cipher = AESCipher(AES_KEY)
-    log.info("  ✓ Cerrajero criptográfico listo")
+    log.info("  OK Cerrajero criptográfico listo")
 
-    # ── 4. Levantar Redes Neuronales (IA) ───────────────────────────────
+    # -- 4. Levantar Redes Neuronales (IA) -------------------------------
     log.info("Cargando pesos matemáticos de InsightFace (Familia buffalo_l)...")
     from core.detector import FaceDetector
     detector = FaceDetector(
@@ -84,9 +84,9 @@ def main() -> int:
         min_det_score=MIN_DET_SCORE,
     )
     # Reporta si logró usar la Tarjeta Gráfica (GPU) o si usará el Procesador Central (CPU).
-    log.info(f"  ✓ Motor de IA activo — Aceleración por: {detector.provider}")
+    log.info(f"  OK Motor de IA activo — Aceleración por: {detector.provider}")
 
-    # ── 5. Poblado de la Memoria RAM (FAISS) ────────────────────────────
+    # -- 5. Poblado de la Memoria RAM (FAISS) ----------------------------
     log.info("Construyendo índice de alta velocidad (FAISS)...")
     from core.faiss_index import FaissIndex
     faiss_idx = FaissIndex(dimension=EMBEDDING_DIM)
@@ -121,25 +121,25 @@ def main() -> int:
                     except Exception as e:
                         # Si cambiaron la clave en el archivo .env, esto fallará para proteger la privacidad.
                         log.warning(
-                            f"  ⚠ Alerta de Seguridad: Falló el descifrado del usuario {user.id}. ¿Clave AES modificada? Error: {e}"
+                            f"  ! Alerta de Seguridad: Falló el descifrado del usuario {user.id}. ¿Clave AES modificada? Error: {e}"
                         )
 
                 return embeddings, user_ids
 
         embeddings, user_ids = run_async(load_embeddings())
         faiss_idx.build_index(embeddings, user_ids)
-        log.info(f"  ✓ {faiss_idx.total} rostros desencriptados y cargados exitosamente en RAM")
+        log.info(f"  OK {faiss_idx.total} rostros desencriptados y cargados exitosamente en RAM")
 
     except Exception as e:
         log.warning(f"  Fallo inesperado poblando FAISS: {e}")
-        log.info("  → El motor de reconocimiento arrancará en blanco (Sin usuarios).")
+        log.info("  -> El motor de reconocimiento arrancará en blanco (Sin usuarios).")
 
-    # ── 6. Encendido de Hardware Óptico ─────────────────────────────────
+    # -- 6. Encendido de Hardware Óptico ---------------------------------
     log.info(f"Secuestrando dispositivo de video (Índice OS {CAMERA_INDEX})...")
     from core.camera import CameraThread
     camera = CameraThread(camera_index=CAMERA_INDEX)
 
-    # ── 7. Acoplamiento de UI y Arranque ────────────────────────────────
+    # -- 7. Acoplamiento de UI y Arranque --------------------------------
     log.info("Instanciando Lienzo Gráfico (PyQt6)...")
     from PyQt6.QtWidgets import QApplication
     from PyQt6.QtCore import Qt
@@ -167,17 +167,17 @@ def main() -> int:
 
     # Comienza la emisión real de video
     camera.start()
-    log.info("  ✓ Flujo de video transmitiendo")
+    log.info("  OK Flujo de video transmitiendo")
 
-    log.info("═" * 60)
+    log.info("=" * 60)
     log.info("  Sistema FaceID Activo y Protegiendo. Cierre la ventana visual para abortar.")
-    log.info("═" * 60)
+    log.info("=" * 60)
 
     # Bloqueo total: Aquí Python pausa este archivo. 
     # Todo el control lo tiene el usuario moviendo el mouse y haciendo clics.
     exit_code = app.exec()
 
-    # ── Rutina de Apagado (Teardown) ────────────────────────────────────
+    # -- Rutina de Apagado (Teardown) ------------------------------------
     log.info("Señal de Interrupción recibida. Ejecutando protocolo de limpieza de memoria...")
     try:
         from config.database import dispose_engine

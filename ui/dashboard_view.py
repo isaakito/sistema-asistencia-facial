@@ -1,6 +1,6 @@
 """
 Módulo: ui/dashboard_view.py
-────────────────────────────
+----------------------------
 Responsabilidad:
     Procesar datos analíticos de la base de datos y renderizar visualizaciones gráficas
     (Dashboard de Business Intelligence) dentro de la interfaz de administrador.
@@ -62,7 +62,7 @@ class DashboardWorker(QThread):
         """
         factory = get_session_factory()
         async with factory() as session:
-            # ── Gráfica 1: Distribución Global de Asistencia por Materia ──
+            # -- Gráfica 1: Distribución Global de Asistencia por Materia --
             # SQL Equivalente: SELECT subject_name, status, COUNT(*) FROM attendance JOIN ... GROUP BY ...
             stmt1 = select(
                 Schedule.subject_name,
@@ -74,7 +74,7 @@ class DashboardWorker(QThread):
             res1 = await session.execute(stmt1)
             attendance_by_subject = res1.all()
 
-            # ── Gráfica 2: Ranking (Top 5) de Alumnos con Retardos (Mes Actual) ──
+            # -- Gráfica 2: Ranking (Top 5) de Alumnos con Retardos (Mes Actual) --
             now = datetime.now()
             # Limpiar la fecha para obtener el primer segundo del primer día del mes actual.
             first_day = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
@@ -94,7 +94,7 @@ class DashboardWorker(QThread):
             res2 = await session.execute(stmt2)
             top_retardos = res2.all()
 
-            # ── Gráfica 3: Tendencia de Faltas Históricas por Día de la Semana ──
+            # -- Gráfica 3: Tendencia de Faltas Históricas por Día de la Semana --
             # PostgreSQL EXTRACT(DOW): 0=Domingo, 1=Lunes, ..., 6=Sábado.
             stmt3 = select(
                 func.extract('dow', Attendance.date).label('day'),
@@ -130,7 +130,7 @@ class DashboardView(QWidget):
         layout = QVBoxLayout(self)
         layout.setContentsMargins(10, 10, 10, 10)
 
-        # ── Encabezado ──
+        # -- Encabezado --
         header_layout = QHBoxLayout()
         title = QLabel("Dashboard de Estadísticas")
         title.setObjectName("section_title")
@@ -145,7 +145,7 @@ class DashboardView(QWidget):
         header_layout.addWidget(self.btn_refresh)
         layout.addLayout(header_layout)
 
-        # ── Contenedor con Scroll ──
+        # -- Contenedor con Scroll --
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
@@ -206,7 +206,7 @@ class DashboardView(QWidget):
             for spine in ax.spines.values():
                 spine.set_color('#30363D')
 
-        # ── Gráfica 1: Barras Múltiples (Puntual vs Retardo vs Falta) ──
+        # -- Gráfica 1: Barras Múltiples (Puntual vs Retardo vs Falta) --
         ax1 = self.fig1.add_subplot(111)
         setup_ax(ax1, "Distribución de Asistencia por Materia")
         
@@ -240,7 +240,7 @@ class DashboardView(QWidget):
         self.fig1.tight_layout()
         self.canvas1.draw()
 
-        # ── Gráfica 2: Barras Horizontales (Top Retardos) ──
+        # -- Gráfica 2: Barras Horizontales (Top Retardos) --
         ax2 = self.fig2.add_subplot(111)
         setup_ax(ax2, "Top 5 Alumnos con Retardos (Mes Actual)")
         
@@ -257,7 +257,7 @@ class DashboardView(QWidget):
         self.fig2.tight_layout()
         self.canvas2.draw()
 
-        # ── Gráfica 3: Gráfico de Área/Línea (Faltas por Día) ──
+        # -- Gráfica 3: Gráfico de Área/Línea (Faltas por Día) --
         ax3 = self.fig3.add_subplot(111)
         setup_ax(ax3, "Faltas Históricas por Día")
         

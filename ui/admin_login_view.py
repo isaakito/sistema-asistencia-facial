@@ -1,6 +1,6 @@
 """
 Módulo: ui/admin_login_view.py
-──────────────────────────────
+------------------------------
 Responsabilidad:
     Proteger el acceso al Panel de Administración y evitar brechas de seguridad por parte de 
     personal no autorizado o alumnos. 
@@ -51,7 +51,7 @@ class AdminLoginView(QWidget):
         main_layout = QVBoxLayout(self)
         main_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        # ── Contenedor Flotante (Tarjeta o Card) ──
+        # -- Contenedor Flotante (Tarjeta o Card) --
         card = QFrame()
         card.setObjectName("login_card")
         # Inyección de QSS local para estilos estructurales específicos a esta tarjeta
@@ -69,7 +69,7 @@ class AdminLoginView(QWidget):
         card_layout = QVBoxLayout(card)
         card_layout.setSpacing(20)
 
-        # ── Cabecera de la Tarjeta ──
+        # -- Cabecera de la Tarjeta --
         title = QLabel("Acceso Administrativo")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         title.setStyleSheet("font-size: 20px; font-weight: bold; color: #E6EDF3;")
@@ -81,7 +81,7 @@ class AdminLoginView(QWidget):
         desc.setStyleSheet("color: #8B949E; margin-bottom: 10px;")
         card_layout.addWidget(desc)
 
-        # ── Estado A: Formulario Clásico de Login ──
+        # -- Estado A: Formulario Clásico de Login --
         self._login_container = QWidget()
         login_layout = QVBoxLayout(self._login_container)
         login_layout.setContentsMargins(0,0,0,0)
@@ -106,7 +106,7 @@ class AdminLoginView(QWidget):
         self._btn_login.clicked.connect(self._on_login)
         login_layout.addWidget(self._btn_login)
 
-        # ── Estado B: Formulario de Cambio de Contraseña Forzado ──
+        # -- Estado B: Formulario de Cambio de Contraseña Forzado --
         # Oculto por defecto. Se muestra solo si 'must_change_password' es True.
         self._change_pass_container = QWidget()
         change_layout = QVBoxLayout(self._change_pass_container)
@@ -134,7 +134,7 @@ class AdminLoginView(QWidget):
         
         self._change_pass_container.setVisible(False)
 
-        # ── Sistema de Mensajería de Errores (Feedback Visual) ──
+        # -- Sistema de Mensajería de Errores (Feedback Visual) --
         self._msg_label = QLabel("")
         self._msg_label.setStyleSheet("color: #F85149; font-size: 12px;")
         self._msg_label.setVisible(False)
@@ -180,7 +180,7 @@ class AdminLoginView(QWidget):
             self._show_error("Credenciales incorrectas.")
             return
 
-        # ── Validación Criptográfica (Bcrypt) ──
+        # -- Validación Criptográfica (Bcrypt) --
         # Encode a UTF-8 es necesario porque bcrypt trabaja con bytes, no con Strings.
         if not bcrypt.checkpw(pwd.encode('utf-8'), admin.password_hash.encode('utf-8')):
             self._show_error("Credenciales incorrectas.")

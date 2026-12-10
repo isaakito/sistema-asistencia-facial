@@ -1,6 +1,6 @@
 """
 Módulo: core/detector.py
-────────────────────────
+------------------------
 Responsabilidad:
     Provee una interfaz orientada a objetos para la detección facial utilizando los modelos de la librería InsightFace (específicamente la familia 'buffalo_l' que incluye SCRFD para detección y ArcFace para embeddings).
 
@@ -84,7 +84,7 @@ class FaceDetector:
         """
         from insightface.app import FaceAnalysis
 
-        # ── Intento 1: Aceleración por Hardware (GPU / CUDA) ──
+        # -- Intento 1: Aceleración por Hardware (GPU / CUDA) --
         try:
             log.info("Iniciando secuencia de carga de InsightFace solicitando CUDAExecutionProvider...")
             app = FaceAnalysis(
@@ -101,7 +101,7 @@ class FaceDetector:
             if "CUDAExecutionProvider" in available_providers:
                 self._app = app
                 self._provider_name = "GPU (CUDA)"
-                log.info("✓ Éxito: InsightFace mapeado a hardware acelerado GPU (CUDA)")
+                log.info("OK Éxito: InsightFace mapeado a hardware acelerado GPU (CUDA)")
                 return
             else:
                 log.warning("CUDAExecutionProvider omitido por ONNX (Falta cuDNN o driver obsoleto). Activando fallback a CPU...")
@@ -110,7 +110,7 @@ class FaceDetector:
             log.warning(f"Error crítico al comunicarse con la GPU: {error_gpu}")
             log.info("Aplicando fallback de seguridad hacia CPUExecutionProvider...")
 
-        # ── Intento 2: Procesamiento por Software (CPU) ──
+        # -- Intento 2: Procesamiento por Software (CPU) --
         try:
             app = FaceAnalysis(
                 name="buffalo_l",
@@ -120,7 +120,7 @@ class FaceDetector:
             app.prepare(ctx_id=-1, det_size=self._det_size)
             self._app = app
             self._provider_name = "CPU"
-            log.info("✓ Éxito: InsightFace levantado en CPU (Modo de Compatibilidad Total)")
+            log.info("OK Éxito: InsightFace levantado en CPU (Modo de Compatibilidad Total)")
         except Exception as error_fatal:
             log.error(f"Fallo catastrófico. No fue posible levantar los modelos de IA: {error_fatal}")
             # Si la CPU también falla, el sistema está corrupto (librerías ONNX dañadas o RAM insuficiente).

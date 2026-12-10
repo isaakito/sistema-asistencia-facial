@@ -8,7 +8,7 @@ En términos sencillos, el sistema utiliza una cámara para detectar el rostro d
 
 El proyecto fue diseñado con **tres pilares fundamentales**:
 1. **Rendimiento (Cero Lag):** El análisis de video y la inteligencia artificial corren en procesos separados (hilos) para que la interfaz gráfica nunca se congele.
-2. **Seguridad Biométrica:** Las fotos y los datos faciales de las personas nunca se guardan en texto plano; se encriptan con algoritmos de grado alto para más seguridad (AES-256).
+2. **Seguridad Biométrica:** Las fotos y los datos faciales de las personas nunca se guardan en texto plano; se encriptan con algoritmos de alto grado para mayor seguridad (AES-256).
 3. **Automatización:** Los administradores no tienen que marcar faltas manualmente; el sistema entiende los horarios y toma decisiones por sí solo.
 
 ---
@@ -95,7 +95,7 @@ El sistema toma la privacidad biométrica y de administración de forma crítica
 
 *   **AES-256-GCM para Embeddings**: Una foto de tu rostro es un dato personal sensible. Cuando el sistema extrae tus 512 números (embedding), no los guarda así. Usa la clave maestra del archivo `.env` para cifrarlos con grado militar (AES-256). Si alguien roba la base de datos en un disco duro, no podrá reconstruir tu rostro ni saber quién eres sin el `.env` físico.
 *   **Bcrypt para Contraseñas**: Las claves de los administradores no se guardan. Se guardan como un *Hash* unidireccional generado por `bcrypt` con una capa de "sal" (salt). Ni siquiera el programador original de la base de datos puede saber cuál es tu contraseña real.
-*   **El archivo `.env`**: Es el talón de aquiles intencional. Toda la seguridad del sistema recae en este archivo. Debe protegerse físicamente en el servidor de despliegue.
+*   **El archivo `.env`**: Es el talón de Aquiles intencional. Toda la seguridad del sistema recae en este archivo. Debe protegerse físicamente en el servidor de despliegue.
 
 ---
 

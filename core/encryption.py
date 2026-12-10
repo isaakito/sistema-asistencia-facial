@@ -1,6 +1,6 @@
 """
 Módulo: core/encryption.py
-──────────────────────────
+--------------------------
 Responsabilidad:
     Proteger la privacidad biométrica de los usuarios mediante encriptación simétrica autenticada (AES-256-GCM).
     Este archivo garantiza que, incluso si la base de datos es vulnerada o robada, 
@@ -61,7 +61,7 @@ class AESCipher:
         # a encrypt/decrypt sean lo más veloces posibles.
         self._aesgcm = AESGCM(key)
 
-    # ── Capa Base: Operaciones con Bytes ──────────────────────────────────
+    # -- Capa Base: Operaciones con Bytes ----------------------------------
 
     def encrypt(self, plaintext: bytes) -> bytes:
         """
@@ -103,7 +103,7 @@ class AESCipher:
         
         return self._aesgcm.decrypt(nonce, ciphertext_and_tag, associated_data=None)
 
-    # ── Capa de Abstracción: Operaciones con Embeddings (NumPy) ───────────
+    # -- Capa de Abstracción: Operaciones con Embeddings (NumPy) -----------
 
     def encrypt_embedding(self, embedding: np.ndarray) -> bytes:
         """

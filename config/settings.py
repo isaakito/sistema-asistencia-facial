@@ -1,6 +1,6 @@
 """
 Módulo: config/settings.py
-──────────────────────────
+--------------------------
 Responsabilidad:
     Punto de entrada único de todas las variables críticas del entorno (Environment Variables).
     Se encarga de parsear, tipar y validar las configuraciones de seguridad antes de que 
@@ -24,7 +24,7 @@ import base64
 from pathlib import Path
 from dotenv import load_dotenv
 
-# ── Descubrimiento de Configuración ───────────────────────────────────
+# -- Descubrimiento de Configuración -----------------------------------
 
 # Resuelve matemáticamente la ruta absoluta del archivo `.env` asumiendo que 
 # se encuentra exactamente dos carpetas arriba de este archivo.
@@ -50,7 +50,7 @@ def _require(name: str) -> str:
     return value
 
 
-# ── Validaciones de Seguridad y Bases de Datos ────────────────────────
+# -- Validaciones de Seguridad y Bases de Datos ------------------------
 
 # Cadena de conexión estricta de SQLAlchemy esperada en formato de driver asíncrono.
 # Ejemplo: postgresql+asyncpg://usuario:password@localhost:5432/dbname
@@ -72,7 +72,7 @@ except Exception as exc:
     sys.exit(1)
 
 
-# ── Configuraciones de Hardware e IA ──────────────────────────────────
+# -- Configuraciones de Hardware e IA ----------------------------------
 
 # En sistemas operativos Windows/Linux, 0 suele ser la cámara web principal.
 # 1 o superior apuntará a cámaras USB secundarias o tarjetas capturadoras.
@@ -85,7 +85,7 @@ CAMERA_INDEX: int = int(os.getenv("CAMERA_INDEX", "0"))
 SIMILARITY_THRESHOLD: float = float(os.getenv("SIMILARITY_THRESHOLD", "0.6"))
 
 
-# ── Constantes Fijas Inmutables ───────────────────────────────────────
+# -- Constantes Fijas Inmutables ---------------------------------------
 
 # Tamaño de salida de la Red Neuronal buffalo_l. Cambiar esto colapsará el índice FAISS.
 EMBEDDING_DIM: int = 512

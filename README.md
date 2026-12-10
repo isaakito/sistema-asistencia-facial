@@ -1,24 +1,24 @@
-# FaceID — Sistema de Reconocimiento Facial Industrial
+# FaceID — Sistema de reconocimiento facial
 
-Sistema completo de reconocimiento facial en tiempo real construido con Python 3.11.9, InsightFace (ArcFace/SCRFD), PostgreSQL 16 + pgvector, cifrado AES-256-GCM y búsqueda FAISS, con interfaz profesional PyQt6.
+Sistema completo de reconocimiento facial en tiempo real construido con Python 3.11.9, InsightFace (ArcFace/SCRFD), PostgreSQL 16 + pgvector, cifrado AES-256-GCM y búsqueda FAISS, con una interfaz profesional en PyQt6.
 
 ---
 
-## 📋 Tabla de Contenidos
+## Tabla de contenidos
 
-1. [Prerrequisitos](#prerrequisitos)
+1. [Requisitos previos](#requisitos-previos)
 2. [Instalación de pgvector en PostgreSQL 16 (Windows)](#instalación-de-pgvector-en-postgresql-16-windows)
 3. [Configuración de CUDA 12](#configuración-de-cuda-12)
-4. [Instalación del Proyecto](#instalación-del-proyecto)
-5. [Configuración del Archivo .env](#configuración-del-archivo-env)
-6. [Creación de la Base de Datos](#creación-de-la-base-de-datos)
-7. [Ejecución del Sistema](#ejecución-del-sistema)
-8. [Arquitectura del Proyecto](#arquitectura-del-proyecto)
-9. [Uso del Sistema](#uso-del-sistema)
+4. [Instalación del proyecto](#instalación-del-proyecto)
+5. [Configuración del archivo .env](#configuración-del-archivo-env)
+6. [Creación de la base de datos](#creación-de-la-base-de-datos)
+7. [Ejecución del sistema](#ejecución-del-sistema)
+8. [Arquitectura del proyecto](#arquitectura-del-proyecto)
+9. [Uso del sistema](#uso-del-sistema)
 
 ---
 
-## Prerrequisitos
+## Requisitos previos
 
 Antes de instalar el proyecto, asegúrate de tener lo siguiente:
 
@@ -31,7 +31,7 @@ Antes de instalar el proyecto, asegúrate de tener lo siguiente:
 | Visual Studio Build Tools | 2019 o 2022 | [visualstudio.microsoft.com](https://visualstudio.microsoft.com/visual-cpp-build-tools/) |
 | Git | Cualquier versión | [git-scm.com](https://git-scm.com/download/win) |
 
-> **Nota sobre CUDA:** El sistema incluye un fallback automático. Si CUDA no está disponible o hay algún problema con el driver/VRAM, el sistema correrá en CPU automáticamente sin errores.
+> **Nota sobre CUDA:** el sistema incluye un fallback automático. Si CUDA no está disponible o hay algún problema con el driver o la VRAM, el sistema correrá en CPU automáticamente sin errores.
 
 ---
 
@@ -39,16 +39,16 @@ Antes de instalar el proyecto, asegúrate de tener lo siguiente:
 
 pgvector es la extensión que permite almacenar y buscar vectores directamente en PostgreSQL.
 
-### Paso 1: Instalar Visual Studio Build Tools
+### Paso 1: instalar Visual Studio Build Tools
 
-1. Descarga e instala [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)
-2. En el instalador, selecciona la carga de trabajo **"Desarrollo para el escritorio con C++"**
+1. Descarga e instala [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
+2. En el instalador, selecciona la carga de trabajo **"Desarrollo para el escritorio con C++"**.
 3. Asegúrate de que estén marcados:
    - MSVC v143 (o la versión más reciente)
    - Windows SDK
-4. Completa la instalación
+4. Completa la instalación.
 
-### Paso 2: Compilar e instalar pgvector
+### Paso 2: compilar e instalar pgvector
 
 Abre **"x64 Native Tools Command Prompt for VS 2022"** (búscalo en el menú Inicio) como **Administrador** y ejecuta:
 
@@ -66,7 +66,7 @@ nmake /F Makefile.win
 nmake /F Makefile.win install
 ```
 
-### Paso 3: Verificar la instalación
+### Paso 3: verificar la instalación
 
 Abre **pgAdmin** o **psql** y ejecuta:
 
@@ -76,13 +76,13 @@ CREATE EXTENSION IF NOT EXISTS vector;
 
 Si no da error, pgvector está instalado correctamente.
 
-> **Importante:** Si tu PostgreSQL está instalado en una ruta diferente, ajusta `PGROOT` con la ruta correcta.
+> **Importante:** si tu PostgreSQL está instalado en una ruta diferente, ajusta `PGROOT` con la ruta correcta.
 
 ---
 
 ## Configuración de CUDA 12
 
-### Verificar instalación de CUDA
+### Verificar la instalación de CUDA
 
 Abre una terminal y ejecuta:
 
@@ -109,7 +109,7 @@ C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.x\libnvvp
 
 ### ONNX Runtime y CUDA
 
-InsightFace usa ONNX Runtime para inferencia. Al instalar `onnxruntime-gpu` via pip, este paquete ya trae las dependencias de CUDA necesarias. **No necesitas una instalación perfecta de CUDA Toolkit** — el driver de NVIDIA es lo más importante.
+InsightFace usa ONNX Runtime para la inferencia. Al instalar `onnxruntime-gpu` mediante pip, este paquete ya trae las dependencias de CUDA necesarias. **No necesitas una instalación perfecta de CUDA Toolkit**; el driver de NVIDIA es lo más importante.
 
 Para verificar que ONNX Runtime detecta tu GPU:
 
@@ -121,41 +121,41 @@ print(ort.get_available_providers())
 
 ---
 
-## Instalación del Proyecto
+## Instalación del proyecto
 
-### Paso 1: Clonar o abrir el directorio del proyecto
+### Paso 1: clonar o abrir el directorio del proyecto
 
 ```cmd
-cd C:\ruta\a\FACEIDNUEVO
+cd C:\ruta\a\sistema-asistencia-facial
 ```
 
-### Paso 2: Crear entorno virtual
+### Paso 2: crear entorno virtual
 
 ```cmd
 python -m venv .venv
 .venv\Scripts\activate
 ```
 
-### Paso 3: Instalar dependencias
+### Paso 3: instalar dependencias
 
 ```cmd
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-> **Nota:** La primera vez que ejecutes InsightFace, descargará automáticamente el modelo `buffalo_l` (~300 MB). Esto solo ocurre una vez.
+> **Nota:** la primera vez que ejecutes InsightFace, descargará automáticamente el modelo `buffalo_l` (~300 MB). Esto solo ocurre una vez.
 
 ---
 
-## Configuración del Archivo .env
+## Configuración del archivo .env
 
-### Paso 1: Copiar la plantilla
+### Paso 1: copiar la plantilla
 
 ```cmd
 copy .env.example .env
 ```
 
-### Paso 2: Generar la clave AES-256
+### Paso 2: generar la clave AES-256
 
 Ejecuta este comando en Python para generar una clave segura de 256 bits:
 
@@ -165,12 +165,12 @@ python -c "import os, base64; print(base64.b64encode(os.urandom(32)).decode())"
 
 Copia el resultado (una cadena base64 de ~44 caracteres).
 
-### Paso 3: Editar el archivo .env
+### Paso 3: editar el archivo .env
 
 Abre `.env` con cualquier editor de texto y rellena los valores:
 
 ```env
-# PostgreSQL — ajusta usuario, contraseña y nombre de base de datos
+# PostgreSQL: ajusta usuario, contraseña y nombre de base de datos
 DATABASE_URL=postgresql+asyncpg://postgres:tu_contraseña@localhost:5432/faceid_db
 
 # Pega aquí la clave que generaste en el paso anterior
@@ -183,13 +183,13 @@ CAMERA_INDEX=0
 SIMILARITY_THRESHOLD=0.6
 ```
 
-> **⚠️ NUNCA** subas el archivo `.env` a un repositorio. Ya está incluido en `.gitignore`.
+> **Nunca** subas el archivo `.env` a un repositorio. Ya está incluido en `.gitignore`.
 
 ---
 
-## Creación de la Base de Datos
+## Creación de la base de datos
 
-### Paso 1: Crear la base de datos
+### Paso 1: crear la base de datos
 
 Abre **pgAdmin** o **psql** y ejecuta:
 
@@ -197,7 +197,7 @@ Abre **pgAdmin** o **psql** y ejecuta:
 CREATE DATABASE faceid_db;
 ```
 
-### Paso 2: Habilitar pgvector
+### Paso 2: habilitar pgvector
 
 Conéctate a la base de datos `faceid_db` y ejecuta:
 
@@ -206,11 +206,11 @@ Conéctate a la base de datos `faceid_db` y ejecuta:
 CREATE EXTENSION IF NOT EXISTS vector;
 ```
 
-> **Nota:** Las tablas (`users` y `access_logs`) se crean automáticamente al iniciar el sistema por primera vez.
+> **Nota:** las tablas (`users` y `access_logs`) se crean automáticamente al iniciar el sistema por primera vez.
 
 ---
 
-## Ejecución del Sistema
+## Ejecución del sistema
 
 Con el entorno virtual activado:
 
@@ -221,96 +221,104 @@ python main.py
 Al arrancar verás en la consola:
 
 ```
-════════════════════════════════════════════════════════════
-  FaceID — Sistema de Reconocimiento Facial Industrial
-════════════════════════════════════════════════════════════
+============================================================
+  FaceID - Sistema de reconocimiento facial
+============================================================
 Cargando configuración...
 Conectando a PostgreSQL...
-  ✓ Base de datos inicializada
+  [OK] Base de datos inicializada
 Inicializando cifrado AES-256...
-  ✓ Cifrado AES-256-GCM listo
+  [OK] Cifrado AES-256-GCM listo
 Cargando modelo InsightFace (buffalo_l)...
-  ✓ Detector listo — Provider: GPU (CUDA)
+  [OK] Detector listo - Proveedor: GPU (CUDA)
 Construyendo índice FAISS...
-  ✓ Índice FAISS construido con 0 vectores
+  [OK] Índice FAISS construido con 0 vectores
 Iniciando interfaz gráfica...
-  ✓ Cámara iniciada
-════════════════════════════════════════════════════════════
+  [OK] Cámara iniciada
+============================================================
   Sistema FaceID corriendo. Cierre la ventana para salir.
-════════════════════════════════════════════════════════════
+============================================================
 ```
 
-Si ves `Provider: CPU` en lugar de `GPU (CUDA)`, significa que el sistema cayó al fallback de CPU automáticamente. Esto se muestra también en la barra de estado de la interfaz.
+Si ves `Proveedor: CPU` en lugar de `GPU (CUDA)`, significa que el sistema cayó al fallback de CPU automáticamente. Esto se muestra también en la barra de estado de la interfaz.
 
 ---
 
-## Arquitectura del Proyecto
+## Arquitectura del proyecto
 
 ```
-FACEIDNUEVO/
-├── .env.example          # Plantilla de variables de entorno
-├── .env                  # Variables reales (NO en git)
-├── .gitignore            # Archivos excluidos de git
-├── README.md             # Este archivo
-├── requirements.txt      # Dependencias de Python
-├── main.py               # Punto de entrada del sistema
-│
-├── config/
-│   ├── __init__.py
-│   ├── settings.py       # Carga de .env y constantes
-│   └── database.py       # SQLAlchemy async + modelos ORM
-│
-├── core/
-│   ├── __init__.py
-│   ├── camera.py         # Captura de video (QThread)
-│   ├── detector.py       # Detección facial (InsightFace GPU/CPU)
-│   ├── embedder.py       # Embeddings ArcFace (512 dims)
-│   ├── faiss_index.py    # Índice FAISS en memoria
-│   └── encryption.py     # Cifrado AES-256-GCM
-│
-└── ui/
-    ├── __init__.py
-    ├── styles.py          # Tema oscuro industrial (QSS)
-    ├── main_window.py     # Ventana principal + navegación
-    ├── registration_view.py  # Vista de registro
-    └── recognition_view.py   # Vista de reconocimiento
+sistema-asistencia-facial/
+  .env.example            Plantilla de variables de entorno
+  .env                    Variables reales (NO en git)
+  .gitignore              Archivos excluidos de git
+  README.md               Este archivo
+  requirements.txt        Dependencias de Python
+  main.py                 Punto de entrada del sistema
+
+  config/
+    __init__.py
+    settings.py           Carga de .env y constantes
+    database.py           SQLAlchemy async y modelos ORM
+
+  core/
+    __init__.py
+    camera.py             Captura de video (QThread)
+    detector.py           Detección facial (InsightFace GPU/CPU)
+    embedder.py           Embeddings ArcFace (512 dimensiones)
+    faiss_index.py        Índice FAISS en memoria
+    encryption.py         Cifrado AES-256-GCM
+
+  ui/
+    __init__.py
+    styles.py             Tema oscuro industrial (QSS)
+    main_window.py         Ventana principal y navegación
+    registration_view.py  Vista de registro
+    recognition_view.py   Vista de reconocimiento
 ```
 
 ### Flujo del sistema
 
-1. **Arranque:** Carga config → Conecta BD → Inicializa cifrado → Carga modelo (GPU/CPU) → Construye índice FAISS → Inicia cámara → Abre GUI
-2. **Registro:** Captura foto → Detecta rostro → Genera embedding (ArcFace 512D) → Cifra (AES-256) → Guarda en PostgreSQL → Actualiza FAISS
-3. **Reconocimiento:** Frame → Detecta rostro → Genera embedding → Busca en FAISS → Si score ≥ 0.6 muestra identidad → Registra log de acceso
+1. **Arranque:** carga la configuración, conecta con la base de datos, inicializa el cifrado, carga el modelo (GPU o CPU), construye el índice FAISS, inicia la cámara y abre la interfaz.
+2. **Registro:** captura una foto, detecta el rostro, genera el embedding (ArcFace de 512 dimensiones), lo cifra (AES-256), lo guarda en PostgreSQL y actualiza FAISS.
+3. **Reconocimiento:** toma un frame, detecta el rostro, genera el embedding, busca en FAISS y, si la puntuación es mayor o igual a 0.6, muestra la identidad y registra el acceso.
 
 ---
 
-## Uso del Sistema
+## Uso del sistema
 
-### Modo Reconocimiento (predeterminado)
-- El feed de la cámara muestra bounding boxes alrededor de rostros detectados
-- **Verde:** Persona reconocida con acceso permitido
-- **Rojo:** Persona reconocida con acceso denegado
-- **Amarillo:** Persona no registrada
-- FPS en la esquina superior derecha
-- Conteo de personas registradas en la esquina inferior izquierda
+### Modo reconocimiento (predeterminado)
 
-### Modo Registro
-1. Selecciona "📋 Registro" en la barra lateral
-2. Rellena nombre completo y número de identificación
-3. Selecciona el nivel de acceso (Permitido/Denegado)
-4. Posiciona el rostro frente a la cámara y presiona "Capturar Foto"
-5. Verifica la foto capturada en el preview
-6. Presiona "Guardar Registro"
-7. El sistema confirma el registro y actualiza el índice FAISS automáticamente
+- El feed de la cámara muestra cuadros alrededor de los rostros detectados.
+- **Verde:** persona reconocida con acceso permitido.
+- **Rojo:** persona reconocida con acceso denegado.
+- **Amarillo:** persona no registrada.
+- FPS en la esquina superior derecha.
+- Conteo de personas registradas en la esquina inferior izquierda.
+
+### Modo registro
+
+1. Selecciona "Registro" en la barra lateral.
+2. Rellena el nombre completo y el número de identificación.
+3. Selecciona el nivel de acceso (permitido o denegado).
+4. Posiciona el rostro frente a la cámara y presiona "Capturar foto".
+5. Verifica la foto capturada en la vista previa.
+6. Presiona "Guardar registro".
+7. El sistema confirma el registro y actualiza el índice FAISS automáticamente.
 
 ---
 
-## Solución de Problemas
+## Solución de problemas
 
 | Problema | Solución |
 |---|---|
-| `CUDAExecutionProvider` no disponible | Verifica driver NVIDIA con `nvidia-smi`. Reinstala `onnxruntime-gpu`. |
-| Error de conexión a PostgreSQL | Verifica que el servicio PostgreSQL esté corriendo y la URL en `.env` sea correcta. |
-| `AES_SECRET_KEY inválida` | Regenera la clave con el comando de Python indicado arriba. |
-| Cámara no se abre | Verifica que ninguna otra app esté usando la cámara. Cambia `CAMERA_INDEX` en `.env`. |
+| `CUDAExecutionProvider` no disponible | Verifica el driver de NVIDIA con `nvidia-smi` y reinstala `onnxruntime-gpu`. |
+| Error de conexión a PostgreSQL | Verifica que el servicio de PostgreSQL esté corriendo y que la URL en `.env` sea correcta. |
+| `AES_SECRET_KEY` inválida | Regenera la clave con el comando de Python indicado arriba. |
+| La cámara no se abre | Verifica que ninguna otra aplicación esté usando la cámara y cambia `CAMERA_INDEX` en `.env`. |
 | pgvector no se instala | Asegúrate de usar "x64 Native Tools Command Prompt" y que `PGROOT` apunte a tu instalación. |
+
+---
+
+## Autor
+
+**Isaac Aparicio Bravo** — Estudiante de Ingeniería en Ciencias de la Computación.

@@ -1,6 +1,6 @@
 """
 Módulo: core/pdf_generator.py
-─────────────────────────────
+-----------------------------
 Responsabilidad:
     Tomar los datos filtrados del historial de asistencia y construir dinámicamente
     un documento PDF estructurado y estilizado listo para su impresión o archivo corporativo.

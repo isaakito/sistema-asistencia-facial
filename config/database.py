@@ -1,6 +1,6 @@
 """
 Módulo: config/database.py
-──────────────────────────
+--------------------------
 Responsabilidad:
     Establecer, mantener y gestionar el "Pool de Conexiones" hacia PostgreSQL.
     Define las entidades centrales (Usuario y Log) y provee herramientas para ejecutar 
@@ -41,7 +41,7 @@ from pgvector.sqlalchemy import Vector
 from config.settings import DATABASE_URL, EMBEDDING_DIM
 
 
-# ── Base Arquitectónica ──────────────────────────────────────────────
+# -- Base Arquitectónica ----------------------------------------------
 
 class Base(DeclarativeBase):
     """
@@ -51,7 +51,7 @@ class Base(DeclarativeBase):
     pass
 
 
-# ── Modelos de Base de Datos Base ────────────────────────────────────
+# -- Modelos de Base de Datos Base ------------------------------------
 
 class User(Base):
     """
@@ -113,7 +113,7 @@ class AccessLog(Base):
     user: Mapped[Optional["User"]] = relationship(back_populates="access_logs")
 
 
-# ── Motores y Fábricas de Sesiones ───────────────────────────────────
+# -- Motores y Fábricas de Sesiones -----------------------------------
 
 _engine: AsyncEngine | None = None
 _session_factory: async_sessionmaker[AsyncSession] | None = None
@@ -149,7 +149,7 @@ def get_session_factory() -> async_sessionmaker[AsyncSession]:
     return _session_factory
 
 
-# ── Inicialización y Destrucción ─────────────────────────────────────
+# -- Inicialización y Destrucción -------------------------------------
 
 async def init_db() -> None:
     """
@@ -237,7 +237,7 @@ async def dispose_engine() -> None:
         _session_factory = None
 
 
-# ── Magia de Concurrencia: Integración PyQt6 <-> Asyncio ─────────────
+# -- Magia de Concurrencia: Integración PyQt6 <-> Asyncio -------------
 
 _db_loop: asyncio.AbstractEventLoop | None = None
 _db_thread: threading.Thread | None = None

@@ -1,6 +1,6 @@
 """
 Módulo: ui/admin_panel_view.py
-──────────────────────────────
+------------------------------
 Responsabilidad:
     Proveer la interfaz maestra para el control del sistema por parte del personal autorizado (Administradores).
     Actúa como un contenedor de múltiples submódulos visuales (Tabs) delegando responsabilidades 
@@ -70,7 +70,7 @@ class AdminPanelView(QWidget):
         main_layout = QVBoxLayout(self)
         main_layout.setContentsMargins(20, 20, 20, 20)
 
-        # ── Cabecera (Header) ──
+        # -- Cabecera (Header) --
         header_layout = QHBoxLayout()
         header = QLabel("Panel de Administrador")
         header.setObjectName("section_title")
@@ -84,7 +84,7 @@ class AdminPanelView(QWidget):
         
         main_layout.addLayout(header_layout)
 
-        # ── Pestañas (Tabs) ──
+        # -- Pestañas (Tabs) --
         self.tabs = QTabWidget()
         self.tabs.setObjectName("admin_tabs")
         
@@ -118,7 +118,7 @@ class AdminPanelView(QWidget):
             )
         self.logout_requested.emit()
 
-    # ── TAB 1: Monitoreo En Vivo ──────────────────────────────────────────────
+    # -- TAB 1: Monitoreo En Vivo ----------------------------------------------
 
     def _build_tab_live(self):
         """Pantalla diseñada para secretarias/guardias. Muestra el flujo en tiempo real."""
@@ -158,13 +158,13 @@ class AdminPanelView(QWidget):
             
         self.table_live.setItem(row, 3, status_item)
 
-    # ── TAB 2: Historial y Búsquedas ──────────────────────────────────────────
+    # -- TAB 2: Historial y Búsquedas ------------------------------------------
 
     def _build_tab_history(self):
         """Buscador relacional avanzado para reportes históricos."""
         layout = QVBoxLayout(self.tab_history)
 
-        # ── Controles de Búsqueda ──
+        # -- Controles de Búsqueda --
         filters_layout = QHBoxLayout()
         
         self.filter_date = QDateEdit(QDate.currentDate())
@@ -195,7 +195,7 @@ class AdminPanelView(QWidget):
 
         layout.addLayout(filters_layout)
 
-        # ── Matriz de Resultados ──
+        # -- Matriz de Resultados --
         self.table_history = QTableWidget(0, 5)
         self.table_history.setHorizontalHeaderLabels(["Fecha", "Materia", "Alumno", "Matrícula", "Estado"])
         self.table_history.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
@@ -279,13 +279,13 @@ class AdminPanelView(QWidget):
         self.btn_export.setText("Exportar PDF")
         QMessageBox.critical(self, "Error", f"Ocurrió un error al generar el PDF:\n{error}")
 
-    # ── TAB 3: Gestión de Horarios y Zona de Peligro ──────────────────────────
+    # -- TAB 3: Gestión de Horarios y Zona de Peligro --------------------------
 
     def _build_tab_schedules(self):
         """Control del esqueleto del calendario escolar e inyección de botones críticos."""
         layout = QVBoxLayout(self.tab_schedules)
 
-        # ── Listado Actual ──
+        # -- Listado Actual --
         self.table_sched = QTableWidget(0, 6)
         self.table_sched.setHorizontalHeaderLabels(["Materia", "Código", "Día", "Inicio", "Fin", "Salón"])
         self.table_sched.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
@@ -297,7 +297,7 @@ class AdminPanelView(QWidget):
         btn_delete.clicked.connect(self._delete_schedule)
         layout.addWidget(btn_delete)
 
-        # ── Formulario de Alta ──
+        # -- Formulario de Alta --
         form_layout = QFormLayout()
         
         self.f_subject = QLineEdit()
@@ -326,7 +326,7 @@ class AdminPanelView(QWidget):
         btn_add.clicked.connect(self._add_schedule)
         layout.addWidget(btn_add)
         
-        # ── ZONA DE PELIGRO (Reseteos) ──
+        # -- ZONA DE PELIGRO (Reseteos) --
         danger_layout = QVBoxLayout()
         danger_layout.setContentsMargins(0, 20, 0, 0)
         

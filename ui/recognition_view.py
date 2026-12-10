@@ -1,6 +1,6 @@
 """
 Módulo: ui/recognition_view.py
-──────────────────────────────
+------------------------------
 Responsabilidad:
     Proyectar el flujo de video en vivo (Live Feed) de la cámara hacia la pantalla de PyQt6.
     Sobrepone gráficos vectoriales (Bounding Boxes, Nombres, Estatus) encima del video
@@ -71,7 +71,7 @@ class RecognitionView(QWidget):
 
         self._build_ui()
 
-    # ── Construcción de la Interfaz ──────────────────────────────────────────
+    # -- Construcción de la Interfaz ------------------------------------------
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
@@ -102,7 +102,7 @@ class RecognitionView(QWidget):
         layout.addLayout(info_bar)
 
 
-    # ── Recepción de Datos del Backend ───────────────────────────────────────
+    # -- Recepción de Datos del Backend ---------------------------------------
 
     def update_registered_count(self) -> None:
         """
@@ -140,7 +140,7 @@ class RecognitionView(QWidget):
         # Conversión del array resultante y muestra en pantalla
         self._show_frame(display)
 
-    # ── Operaciones Geométricas (OpenCV) ─────────────────────────────────────
+    # -- Operaciones Geométricas (OpenCV) -------------------------------------
 
     def _draw_bbox(
         self,
@@ -236,7 +236,7 @@ class RecognitionView(QWidget):
                 font, font_scale, (230, 237, 243), thickness, cv2.LINE_AA,
             )
 
-    # ── Acoplamiento Gráfico (Renderizado PyQt6) ─────────────────────────────
+    # -- Acoplamiento Gráfico (Renderizado PyQt6) -----------------------------
 
     def _show_frame(self, frame: np.ndarray) -> None:
         """

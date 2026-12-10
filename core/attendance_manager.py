@@ -1,6 +1,6 @@
 """
 Módulo: core/attendance_manager.py
-──────────────────────────────────
+----------------------------------
 Responsabilidad:
     Ejecutar las reglas de negocio de la institución sobre el tiempo y la asistencia.
     Decide automáticamente si un alumno está a tiempo, tiene un retardo o amerita una falta,
@@ -59,7 +59,7 @@ class AttendanceManager(QObject):
         self._timer.timeout.connect(self._check_missing_students)
         self._timer.start(60000)
 
-    # ── Reglas de Llegada (Puntual / Retardo) ─────────────────────────────
+    # -- Reglas de Llegada (Puntual / Retardo) -----------------------------
 
     def register_check_in(self, user_id: int) -> None:
         """
@@ -169,7 +169,7 @@ class AttendanceManager(QObject):
             })
             log.info(f"Asistencia validada: {user.full_name} en {active_schedule.subject_name} [{status}]")
 
-    # ── Reglas de Ausentismo (Faltas) ─────────────────────────────────────
+    # -- Reglas de Ausentismo (Faltas) -------------------------------------
 
     def _check_missing_students(self) -> None:
         """
@@ -246,7 +246,7 @@ class AttendanceManager(QObject):
                     await session.commit()
                     log.info(f"Cierre de clase {sch.subject_name}: Se aplicaron {missing_count} faltas automáticas.")
 
-    # ── Utilidades de Auditoría (Bitácora) ────────────────────────────────
+    # -- Utilidades de Auditoría (Bitácora) --------------------------------
 
     def log_admin_event(self, event_type: str, description: str, admin_id: int | None = None) -> None:
         """

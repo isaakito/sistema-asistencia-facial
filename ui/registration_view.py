@@ -1,6 +1,6 @@
 """
 Módulo: ui/registration_view.py
-───────────────────────────────
+-------------------------------
 Responsabilidad:
     Facilitar la recolección de datos biométricos e identidades de nuevos usuarios 
     (Alumnos o Empleados) e inyectarlos de forma segura en la base de datos y la memoria.
@@ -89,14 +89,14 @@ class RegistrationView(QWidget):
 
         self._build_ui()
 
-    # ── Construcción Estructural (Interfaz Gráfica) ──────────────────────────
+    # -- Construcción Estructural (Interfaz Gráfica) --------------------------
 
     def _build_ui(self) -> None:
         main_layout = QHBoxLayout(self)
         main_layout.setContentsMargins(24, 24, 24, 24)
         main_layout.setSpacing(24)
 
-        # ── Columna Izquierda: Visor Óptico ──
+        # -- Columna Izquierda: Visor Óptico --
         camera_panel = QVBoxLayout()
         camera_panel.setSpacing(12)
 
@@ -127,13 +127,13 @@ class RegistrationView(QWidget):
 
         main_layout.addLayout(camera_panel, stretch=3)
 
-        # ── Separador Vertical Estético ──
+        # -- Separador Vertical Estético --
         sep = QFrame()
         sep.setFrameShape(QFrame.Shape.VLine)
         sep.setStyleSheet("background-color: #30363D; max-width: 1px;")
         main_layout.addWidget(sep)
 
-        # ── Columna Derecha: Formulario Relacional ──
+        # -- Columna Derecha: Formulario Relacional --
         form_panel = QVBoxLayout()
         form_panel.setSpacing(8)
 
@@ -191,7 +191,7 @@ class RegistrationView(QWidget):
 
         form_panel.addSpacerItem(QSpacerItem(0, 8))
 
-        # ── Botonera de Envío ──
+        # -- Botonera de Envío --
         btn_row = QHBoxLayout()
 
         self._btn_reset = QPushButton("Limpiar Formulario")
@@ -210,7 +210,7 @@ class RegistrationView(QWidget):
 
         form_panel.addLayout(btn_row)
 
-        # ── Contenedor Dinámico para Notificaciones (Toasts) ──
+        # -- Contenedor Dinámico para Notificaciones (Toasts) --
         self._msg_label = QLabel("")
         self._msg_label.setWordWrap(True)
         self._msg_label.setVisible(False)
@@ -219,7 +219,7 @@ class RegistrationView(QWidget):
         form_panel.addStretch()
         main_layout.addLayout(form_panel, stretch=2)
 
-    # ── Renderizado y Sincronización Óptica ──────────────────────────────────
+    # -- Renderizado y Sincronización Óptica ----------------------------------
 
     def update_frame(self, frame: np.ndarray) -> None:
         """
@@ -243,7 +243,7 @@ class RegistrationView(QWidget):
         )
         label.setPixmap(pix)
 
-    # ── Protocolo de Captura y Alta ──────────────────────────────────────────
+    # -- Protocolo de Captura y Alta ------------------------------------------
 
     def _on_capture(self) -> None:
         """
@@ -428,7 +428,7 @@ class RegistrationView(QWidget):
         self._btn_save.setEnabled(False)
         self._msg_label.setVisible(False)
 
-    # ── Mensajería Efímera (Toast/Snackbars) ────────────────────────────────
+    # -- Mensajería Efímera (Toast/Snackbars) --------------------------------
 
     def _show_message(self, text: str, level: str = "success") -> None:
         """

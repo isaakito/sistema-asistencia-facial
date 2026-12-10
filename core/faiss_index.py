@@ -1,6 +1,6 @@
 """
 Módulo: core/faiss_index.py
-───────────────────────────
+---------------------------
 Responsabilidad:
     Mantener un índice en memoria RAM de altísima velocidad para realizar búsquedas del 
     "vecino más cercano" (K-Nearest Neighbors) entre miles de firmas biométricas.
@@ -50,7 +50,7 @@ class FaissIndex:
         self._user_ids: list[int] = []
         self._lock = threading.Lock()
 
-    # ── Construcción y Mantenimiento ──────────────────────────────────────
+    # -- Construcción y Mantenimiento --------------------------------------
 
     def build_index(self, embeddings: list[np.ndarray], user_ids: list[int]) -> None:
         """
@@ -99,7 +99,7 @@ class FaissIndex:
             self._index.add(vec)
             self._user_ids.append(user_id)
 
-    # ── Ejecución de Búsqueda ─────────────────────────────────────────────
+    # -- Ejecución de Búsqueda ---------------------------------------------
 
     def search(
         self,
@@ -140,7 +140,7 @@ class FaissIndex:
             # Conversión del índice interno de C++ al ID real de la base de datos
             return self._user_ids[indice_interno], score_certeza
 
-    # ── Utilidades de Monitoreo ───────────────────────────────────────────
+    # -- Utilidades de Monitoreo -------------------------------------------
 
     @property
     def total(self) -> int:
