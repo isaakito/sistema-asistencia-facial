@@ -1,0 +1,29 @@
+# FaceID - Dependencies
+# Python 3.11.9 | CUDA 12 | Windows
+
+# -- Core ML --
+insightface>=0.7.3
+onnxruntime-gpu>=1.19.0
+opencv-python>=4.9.0
+numpy>=1.26.0
+
+# -- Database --
+SQLAlchemy[asyncio]>=2.0.30
+asyncpg>=0.29.0
+pgvector>=0.3.0
+
+# -- Vector Search --
+faiss-cpu>=1.8.0
+
+# -- Security --
+cryptography>=42.0.0
+python-dotenv>=1.0.0
+
+# -- UI --
+PyQt6>=6.7.0
+
+# -- Utilities --
+Pillow>=10.3.0
+bcrypt>=4.1.2
+reportlab>=4.1.0
+matplotlib>=3.10.9
