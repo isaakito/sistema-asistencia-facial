@@ -1,6 +1,25 @@
-# FaceID — Sistema de reconocimiento facial
+<h1 align="center">FaceID — Sistema de reconocimiento facial</h1>
 
-Sistema completo de reconocimiento facial en tiempo real construido con Python 3.11.9, InsightFace (ArcFace/SCRFD), PostgreSQL 16 + pgvector, cifrado AES-256-GCM y búsqueda FAISS, con una interfaz profesional en PyQt6.
+<p align="center">
+  Reconocimiento facial en tiempo real con <b>Python</b>, <b>InsightFace</b> y <b>PostgreSQL</b>.<br>
+  Detección, embeddings ArcFace de 512 dimensiones, búsqueda vectorial con FAISS y una interfaz de escritorio en PyQt6.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11.9-000000?style=for-the-badge&logo=python&logoColor=3776AB" alt="Python" />
+  <img src="https://img.shields.io/badge/InsightFace-ArcFace-000000?style=for-the-badge&logo=opencv&logoColor=5C3EE8" alt="InsightFace" />
+  <img src="https://img.shields.io/badge/PostgreSQL-16-000000?style=for-the-badge&logo=postgresql&logoColor=4169E1" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/pgvector-000000?style=for-the-badge&logo=postgresql&logoColor=4169E1" alt="pgvector" />
+  <img src="https://img.shields.io/badge/FAISS-000000?style=for-the-badge" alt="FAISS" />
+  <img src="https://img.shields.io/badge/PyQt6-000000?style=for-the-badge&logo=qt&logoColor=41CD52" alt="PyQt6" />
+  <img src="https://img.shields.io/badge/AES--256--GCM-000000?style=for-the-badge" alt="AES-256-GCM" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/isaakito/sistema-asistencia-facial"><img src="https://img.shields.io/badge/Repositorio-000000?style=for-the-badge&logo=github&logoColor=white" alt="Repositorio" /></a>
+  <a href="https://github.com/isaakito/Proyecto_Faceidweb"><img src="https://img.shields.io/badge/Versi%C3%B3n%20web-000000?style=for-the-badge&logo=fastapi&logoColor=009688" alt="Versión web" /></a>
+  <a href="https://github.com/isaakito"><img src="https://img.shields.io/badge/Perfil-000000?style=for-the-badge&logo=github&logoColor=9ECE6A" alt="Perfil" /></a>
+</p>
 
 ---
 
@@ -319,6 +338,13 @@ sistema-asistencia-facial/
 
 ---
 
-## Autor
+<p align="center">
+  <b>Isaac Aparicio Bravo</b><br>
+  <sub>Estudiante de Ingeniería en Ciencias de la Computación</sub>
+</p>
 
-**Isaac Aparicio Bravo** — Estudiante de Ingeniería en Ciencias de la Computación.
+<p align="center">
+  <a href="https://github.com/isaakito"><img src="https://img.shields.io/badge/GitHub-000000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+  <a href="https://github.com/isaakito?tab=repositories"><img src="https://img.shields.io/badge/Repositorios-000000?style=for-the-badge&logo=github&logoColor=58A6FF" alt="Repositorios" /></a>
+  <a href="https://github.com/isaakito/isaakito"><img src="https://img.shields.io/badge/Perfil-000000?style=for-the-badge&logo=github&logoColor=9ECE6A" alt="Perfil" /></a>
+</p>
